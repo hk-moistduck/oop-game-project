@@ -1,11 +1,17 @@
 package io.github.moistduck.oopgameproject.entities;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector2;
 
 public class Player extends GameEntity {
     
     private float health;
     private final float maxHealth;
+
+    private float speed = 200f;
+    private final Vector2 velocity = new Vector2();
 
     private int experience;
     private int level;
@@ -20,12 +26,60 @@ public class Player extends GameEntity {
     }
 
     public void update(float delta){
+        velocity.set(0f,0f);
 
+        //keyboard input
+        if(Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP)){
+            velocity.y += 1;
+        }
+        if(Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.DOWN)){
+            velocity.y -= 1;
+        }
+        if(Gdx.input.isKeyPressed(Input.Keys.A) || Gdx.input.isKeyPressed(Input.Keys.LEFT)){
+            velocity.x -= 1;
+        }
+        if(Gdx.input.isKeyPressed(Input.Keys.D) || Gdx.input.isKeyPressed(Input.Keys.RIGHT)){
+            velocity.x += 1;
+        }
+        //Normalize to make diagonal speed same as other speed
+        
+        if(velocity.len() > 0){
+            velocity.nor();
+        }
+        
+        // Apply movement
+        position.add(velocity.x*speed*delta,velocity.x*speed*delta );
     }
 
+
+    @Override
     public void render(SpriteBatch batch){
 
     }
+
+    // Movement methods
+
+    public void move(float dx, float dy){
+        float delta = Gdx.graphics.getDeltaTime();
+
+        velocity.set(dx,dy);
+
+        if(velocity.len()>0){
+            velocity.nor();
+        }
+        position.add(velocity.x*speed*delta, velocity.y*speed*delta);
+
+    }
+
+    public float getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(float speed) {
+        this.speed = speed;
+    }
+
+
 
     // Health
 
@@ -66,6 +120,5 @@ public class Player extends GameEntity {
     public int getLevel() {
         return level;
     }
-    
 
 }
