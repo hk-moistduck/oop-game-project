@@ -1,4 +1,4 @@
-package io.github.moistduck.oopgameproject;
+package io.github.moistduck.oopgameproject.screens;
 
 import com.badlogic.gdx.Screen;
 
