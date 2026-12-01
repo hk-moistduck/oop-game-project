@@ -41,10 +41,13 @@ public class Projectile extends GameEntity {
     public void update(float deltaTime){
         if(!active) return;
 
+        // move projectiles in its firing direction
         moveBy(direction.x * speed * deltaTime, direction.y * speed * deltaTime);
 
+        // track projectile lifetime
         lifetime += deltaTime;
 
+        // remove projectile after its lifetime expires
         if(lifetime >= maxLifetime){
             active = false;
         }
