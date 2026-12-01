@@ -16,7 +16,7 @@ public class Player extends GameEntity {
     private int experience;
     private int level;
 
-    Player(float x, float y){
+    public Player(float x, float y){
         super(x,y);
         maxHealth = 100f;
         this.health = maxHealth;
@@ -48,7 +48,7 @@ public class Player extends GameEntity {
         }
         
         // Apply movement
-        position.add(velocity.x*speed*delta,velocity.x*speed*delta );
+        position.add(velocity.x*speed*delta,velocity.y*speed*delta );
     }
 
 
