@@ -12,12 +12,12 @@ public class Player extends GameEntity {
     private static final float DEFAULT_SPEED = 200f;
 
     private static final float WIDTH = 48f;
-    private static final float HEIGHT = 200f;
+    private static final float HEIGHT = 48f;
 
     private float health;
     private final float maxHealth; 
 
-    private float speed = 200f;
+    private float speed = DEFAULT_SPEED;
     private final Vector2 velocity = new Vector2();
 
     private int experience;

@@ -12,7 +12,7 @@ public class Enemy extends GameEntity{
     private static final float WIDTH = 40f, HEIGHT = 40f;
 
     //Movement
-    private float speed = 80f;
+    private float speed = DEFAULT_SPEED;
     private Player target;
 
     private final Vector2 direction = new Vector2();
@@ -27,7 +27,7 @@ public class Enemy extends GameEntity{
 
     public Enemy(float x, float y, Texture texture){
         super(x,y);
-        this.maxHealth = 30f;
+        this.maxHealth = DEFAULT_HEALTH;
         this.health = maxHealth;
 
         this.contactDamage = DEFAULT_CONTACT_DAMAGE;
