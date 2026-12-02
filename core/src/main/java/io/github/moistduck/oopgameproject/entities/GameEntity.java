@@ -2,7 +2,7 @@ package io.github.moistduck.oopgameproject.entities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
-abstract class GameEntity {
+public abstract class GameEntity {
     protected final Vector2 position;
 
     public GameEntity(float x, float y){
@@ -22,12 +22,10 @@ abstract class GameEntity {
     public Vector2 getPosition(){
         return position;
     }
-    protected void setsPosition(float x, float y){
+    protected void setPosition(float x, float y){
         position.set(x,y);
     }
     protected void moveBy(float dx, float dy){
         position.add(dx,dy);
     }
-
-
 }

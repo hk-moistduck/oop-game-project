@@ -2,13 +2,20 @@ package io.github.moistduck.oopgameproject.entities;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
 public class Player extends GameEntity {
     
+    private static final float DEFAULT_HEALTH = 100f;
+    private static final float DEFAULT_SPEED = 200f;
+
+    private static final float WIDTH = 48f;
+    private static final float HEIGHT = 200f;
+
     private float health;
-    private final float maxHealth;
+    private final float maxHealth; 
 
     private float speed = 200f;
     private final Vector2 velocity = new Vector2();
@@ -16,17 +23,21 @@ public class Player extends GameEntity {
     private int experience;
     private int level;
 
-    public Player(float x, float y){
+    private Texture playerTexture;
+
+    public Player(float x, float y, Texture texture){
         super(x,y);
-        maxHealth = 100f;
+        this.maxHealth = DEFAULT_HEALTH;
         this.health = maxHealth;
 
         this.experience = 0;
         this.level = 1;
+        
+        this.playerTexture = texture;
     }
 
     public void update(float delta){
-        velocity.set(0f,0f);
+        velocity.set(0f,0f); // set 0 at first
 
         //keyboard input
         if(Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP)){
@@ -54,11 +65,16 @@ public class Player extends GameEntity {
 
     @Override
     public void render(SpriteBatch batch){
+        if(playerTexture == null){
+            return;
+        }
+        batch.draw(playerTexture, position.x - WIDTH/2, position.y - HEIGHT/2,WIDTH,HEIGHT);
 
     }
 
     // Movement methods
 
+    
     public void move(float dx, float dy){
         float delta = Gdx.graphics.getDeltaTime();
 
@@ -76,7 +92,7 @@ public class Player extends GameEntity {
     }
 
     public void setSpeed(float speed) {
-        this.speed = speed;
+        if(speed > 0) this.speed = speed;
     }
 
 

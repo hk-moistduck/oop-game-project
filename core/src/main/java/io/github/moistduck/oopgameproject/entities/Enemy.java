@@ -1,9 +1,16 @@
 package io.github.moistduck.oopgameproject.entities;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
 public class Enemy extends GameEntity{
+    private static final float DEFAULT_SPEED = 80f;
+    private static final float DEFAULT_HEALTH = 30f;
+    private static final float DEFAULT_CONTACT_DAMAGE = 10f;
+
+    private static final float WIDTH = 40f, HEIGHT = 40f;
+
     //Movement
     private float speed = 80f;
     private Player target;
@@ -16,12 +23,16 @@ public class Enemy extends GameEntity{
     //fight
     private final float contactDamage;
 
-    public Enemy(float x, float y){
+    private final Texture enemyTexture;
+
+    public Enemy(float x, float y, Texture texture){
         super(x,y);
         this.maxHealth = 30f;
         this.health = maxHealth;
 
-        this.contactDamage = 10f;
+        this.contactDamage = DEFAULT_CONTACT_DAMAGE;
+        this.enemyTexture = texture;
+        // this.target = target;
     }
 
     // the target player enemy will chase
@@ -50,7 +61,10 @@ public class Enemy extends GameEntity{
     }
     @Override 
     public void render(SpriteBatch batch){
-
+        if(enemyTexture == null || isDead()){
+            return;
+        }
+        batch.draw(enemyTexture, position.x - WIDTH/2f, position.y - HEIGHT/2f, WIDTH,HEIGHT);
     }
     // combat methods
     public void takeDamage(float damage){
