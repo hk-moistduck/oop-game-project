@@ -79,7 +79,7 @@ public class HUD {
 
         healthPercentage= Math.max(0f, Math.min(1f, healthPercentage));
 
-        float healthBarY = top - TEXT_SPACING - HEALTH_BAR_HEIGHT;
+        float healthBarY = top - TEXT_SPACING - HEALTH_BAR_HEIGHT - 20f;
 
         batch.setColor(BAR_BACKGROUND_COLOR);
 
