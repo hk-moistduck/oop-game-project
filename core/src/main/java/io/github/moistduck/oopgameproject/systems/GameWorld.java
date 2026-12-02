@@ -2,7 +2,6 @@ package io.github.moistduck.oopgameproject.systems;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 import io.github.moistduck.oopgameproject.entities.Enemy;
@@ -79,9 +78,8 @@ public class GameWorld {
     }
 
     private void removeDeadEnemies(){
-        for(int i=0; i<enemies.size; i++){
-            Enemy e = enemies.get(i);
-            if(e.isDead()){
+        for(int i = enemies.size - 1; i >= 0; i--){
+            if(enemies.get(i).isDead()){
                 enemies.removeIndex(i);
             }
         }

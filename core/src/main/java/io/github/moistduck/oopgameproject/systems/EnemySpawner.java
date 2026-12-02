@@ -1,7 +1,5 @@
 package io.github.moistduck.oopgameproject.systems;
 
-import java.lang.classfile.attribute.EnclosingMethodAttribute;
-
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
