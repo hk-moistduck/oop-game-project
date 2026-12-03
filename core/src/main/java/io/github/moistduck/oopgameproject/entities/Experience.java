@@ -1,0 +1,53 @@
+package io.github.moistduck.oopgameproject.entities;
+
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+
+public class Experience extends GameEntity{
+
+    private final Texture expTexture;
+    private final Enemy targetEnemy;
+    private final Vector2 direction = new Vector2();
+    private final Player targetPlayer; 
+    private final float SPEED = 250f;
+    public boolean isExpDead;
+
+	public Experience(Texture texture, Enemy enemy){
+		super(enemy.getX(), enemy.getY());
+        this.expTexture = texture;
+        this.targetEnemy = enemy;
+        this.targetPlayer = enemy.getTarget();
+    }
+
+	@Override
+	public void update(float delta) {
+        
+        if(targetEnemy.isDead()){
+            direction.set(targetPlayer.getPosition()).sub(position);
+        
+        if(direction.len() > 0){
+            direction.nor();
+            position.add(direction.x*delta*SPEED, direction.y*delta*SPEED);
+            }
+        }
+        checkCollision();
+	}
+
+	@Override
+	public void render(SpriteBatch batch) {
+        if(targetEnemy.isDead() && !isExpDead){
+            batch.draw(expTexture, getX(), getY());
+        }
+	}
+
+    void checkCollision(){
+        float collisionDistance = 20f;
+            float distanceSquared = (targetPlayer.getX() - getX())*(targetPlayer.getX() - getX()) + (targetPlayer.getY() - getY())*(targetPlayer.getY() - getY());
+            if(distanceSquared <= collisionDistance*collisionDistance){
+                isExpDead = true;
+            }
+    }
+    
+}

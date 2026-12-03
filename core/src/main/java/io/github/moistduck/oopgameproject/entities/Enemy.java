@@ -40,6 +40,10 @@ public class Enemy extends GameEntity{
         this.target = target;
     }
 
+    public Player getTarget(){
+        return target;
+    }
+
     @Override
     public void update(float delta){
         // No movement without target
@@ -61,9 +65,12 @@ public class Enemy extends GameEntity{
     }
     @Override 
     public void render(SpriteBatch batch){
-        if(enemyTexture == null || isDead()){
+        if(enemyTexture == null){
             return;
         }
+        // else if(isDead()){
+        //     batch.draw(expTexture, position.x - WIDTH/2f, position.y - HEIGHT/2f, WIDTH,HEIGHT);
+        // }
         batch.draw(enemyTexture, position.x - WIDTH/2f, position.y - HEIGHT/2f, WIDTH,HEIGHT);
     }
     // combat methods

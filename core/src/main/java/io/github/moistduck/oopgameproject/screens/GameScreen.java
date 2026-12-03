@@ -40,7 +40,8 @@ public class GameScreen implements Screen {
             WORLD_HEIGHT, 
             assets.playerTexture, 
             assets.enemyTexture,
-            assets.projectileTexture
+            assets.projectileTexture,
+            assets.expTexture
         );
 
         // create HUD
