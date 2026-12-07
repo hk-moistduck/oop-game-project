@@ -104,6 +104,8 @@ public class GameOverScreen implements Screen{
 
         drawCentered("Final Level: " + finalLevel, 270f);
 
+        drawCentered("Press R to Restart", 170f);
+
         drawCentered("Press M to Return to Menu", 125f);
 
         batch.end();
