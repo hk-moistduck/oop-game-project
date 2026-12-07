@@ -13,6 +13,7 @@ public class Experience extends GameEntity{
     private final Player targetPlayer; 
     private final float SPEED = 250f;
     public boolean isExpDead;
+    private boolean isXpActivate;
 
 	public Experience(Texture texture, Enemy enemy){
 		super(enemy.getX(), enemy.getY());
@@ -27,13 +28,21 @@ public class Experience extends GameEntity{
         if(targetEnemy.isDead()){
             direction.set(targetPlayer.getPosition()).sub(position);
         
-        if(direction.len() > 0){
+        XpActivator();
+        if(direction.len() > 0 && isXpActivate){
             direction.nor();
             position.add(direction.x*delta*SPEED, direction.y*delta*SPEED);
             }
         }
         checkCollision();
 	}
+
+    private void XpActivator(){
+        float playerXpRadius = (targetPlayer.getX()-getX())*(targetPlayer.getX()-getX()) + (targetPlayer.getY()-getY())*(targetPlayer.getY()-getY());
+        if(playerXpRadius < 10000){
+            isXpActivate = true;
+        }
+    }
 
 	@Override
 	public void render(SpriteBatch batch) {
