@@ -1,16 +1,20 @@
 package io.github.moistduck.oopgameproject.systems;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Array;
 
 import io.github.moistduck.oopgameproject.entities.Enemy;
+import io.github.moistduck.oopgameproject.entities.Experience;
+import io.github.moistduck.oopgameproject.entities.GameEntity;
 import io.github.moistduck.oopgameproject.entities.Player;
 import io.github.moistduck.oopgameproject.weapons.Weapon;
 
 public class GameWorld {
     private static final float PLAYER_CONTACT_RADIUS = 18f;
     private static final float ENEMY_CONTACT_RADIUS = 16f;
+    private static final float EXPERIENCE_CONTACT_RADIUS = 16f;
     private static final float DAMAGE_COOLDOWN = 0.6f;
     
     private final Player player;
@@ -26,13 +30,21 @@ public class GameWorld {
         Texture playerRightTexture,
         Texture enemyTexture, 
         Texture projectileTexture, 
+        Texture expTexture,
         Weapon weapon
     ){
+    private final Array<Experience> experiences;
+    private final Texture expTexture;
+    private float damageTimer;
+    private float survivalTime;
         
         player = new Player(worldWidth/2f, worldHeight/2f, playerRightTexture);
         enemies = new Array<>();
         enemySpawner = new EnemySpawner(enemies, player, enemyTexture);
         this.weapon = weapon;
+        experiences = new Array<>();
+        this.expTexture = expTexture;
+        for(Enemy enemy : enemies) experiences.add(new Experience(enemyTexture,enemy));
         damageTimer = 0f;
         survivalTime = 0f;
     }
@@ -54,12 +66,19 @@ public class GameWorld {
         for(Enemy x : enemies){
             x.update(delta);
         }
+        //update experiences
+        for(Experience x : experiences){
+            x.update(delta);
+        }
+
         //update weapon and projectiles
         weapon.update(delta, player, enemies);
         //player contact damage
         handlePlayerCollisions(delta);
         //remove defeated enemies
         removeDeadEnemies();
+        //remove absorbed exp
+        removeAbsorbedExp();
     }
 
     private void handlePlayerCollisions(float delta){
@@ -81,24 +100,41 @@ public class GameWorld {
                 break;
             }
         }
-    
     }
 
     private void removeDeadEnemies(){
         for(int i = enemies.size - 1; i >= 0; i--){
             if(enemies.get(i).isDead()){
+                Enemy temp = enemies.get(i); 
                 enemies.removeIndex(i);
+				experiences.add(new Experience(expTexture, temp));
             }
         }
     }
 
+    private void removeAbsorbedExp(){
+        for(int i = experiences.size - 1; i >= 0; i--){
+            if(experiences.get(i).isExpDead){
+                experiences.removeIndex(i);
+                player.addExperience(10);
+			}
+        }
+    }
+
     public void render(SpriteBatch batch){
+        //render experience
+        for(Experience xp: experiences){
+            xp.render(batch);
+        }
+        
+        //player render
+        player.render(batch);
+        
         //render enemies
         for(Enemy enemy: enemies){
             enemy.render(batch);
         }
-        //player render
-        player.render(batch);
+        
         //weapon render
         weapon.render(batch);
     }
@@ -126,6 +162,7 @@ public class GameWorld {
     public void dispose(){
         weapon.dispose();
         enemies.clear();
+        experiences.clear();
     }
 
 }

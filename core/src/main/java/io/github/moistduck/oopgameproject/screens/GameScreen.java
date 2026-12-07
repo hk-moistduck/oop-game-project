@@ -49,6 +49,7 @@ public class GameScreen implements Screen {
             assets.playerRightTexture,
             assets.enemyTexture,
             assets.projectileTexture,
+            assets.expTexture,
             weapon
         );
 
