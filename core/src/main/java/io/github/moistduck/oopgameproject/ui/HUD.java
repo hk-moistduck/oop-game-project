@@ -22,10 +22,14 @@ public class HUD {
     private static final float HEALTH_BAR_WIDTH = 200f;
     private static final float HEALTH_BAR_HEIGHT = 14f;
 
+    // xp bar
+    private static final float XP_BAR_WIDTH = 200f;
+    private static final float XP_BAR_HEIGHT = 10f;
+
+    private static float BAR_GAP = 10f;
 
     // font settings
     private static final float FONT_SCALE = 1f;
-    private static final float GAME_OVER_FONT_SCALE = 2f;
 
     // Colors
     private static final Color TEXT_COLOR = Color.WHITE;
@@ -52,8 +56,7 @@ public class HUD {
     public void render(
         SpriteBatch batch,
         Player player,
-        float survivalTIme,
-        boolean gameOver
+        float survivalTIme
     ){
         viewport.apply();
 
@@ -81,6 +84,7 @@ public class HUD {
 
         float healthBarY = top - TEXT_SPACING - HEALTH_BAR_HEIGHT - 20f;
 
+        // health bar background
         batch.setColor(BAR_BACKGROUND_COLOR);
 
         batch.draw(
@@ -91,6 +95,7 @@ public class HUD {
             HEALTH_BAR_HEIGHT
         );
 
+        // current health
         batch.setColor(HEALTH_COLOR);
 
         batch.draw(
@@ -103,7 +108,7 @@ public class HUD {
 
         batch.setColor(Color.WHITE);
 
-        // level and experience
+        // level and xp text
         String progressText = String.format(
             "Level: %d      XP: %d",
             player.getLevel(),
@@ -137,22 +142,6 @@ public class HUD {
             HUD_WIDTH - MARGIN - layout.width,
             top
         );
-
-        // game over message
-        if(gameOver){
-            font.getData().setScale(GAME_OVER_FONT_SCALE);
-
-            layout.setText(font, "GAME OVER");
-
-            font.draw(
-                batch, 
-                layout, 
-                (HUD_WIDTH - layout.width) / 2f, 
-                (HUD_HEIGHT + layout.height) / 2f
-            );
-
-            font.getData().setScale(FONT_SCALE);
-        }
 
         batch.end();
     }

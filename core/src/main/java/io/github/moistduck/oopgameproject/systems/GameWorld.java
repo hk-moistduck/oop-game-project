@@ -6,7 +6,7 @@ import com.badlogic.gdx.utils.Array;
 
 import io.github.moistduck.oopgameproject.entities.Enemy;
 import io.github.moistduck.oopgameproject.entities.Player;
-import io.github.moistduck.oopgameproject.weapons.BasicWeapon;
+import io.github.moistduck.oopgameproject.weapons.Weapon;
 
 public class GameWorld {
     private static final float PLAYER_CONTACT_RADIUS = 18f;
@@ -16,16 +16,23 @@ public class GameWorld {
     private final Player player;
     private final EnemySpawner enemySpawner;
     private final Array<Enemy> enemies;
-    private final BasicWeapon weapon;
+    private final Weapon weapon;
     private float damageTimer;
     private float survivalTime;
 
-    public GameWorld(float worldWidth, float worldHeight, Texture playerTexture, Texture enemyTexture, Texture projectileTexture){
+    public GameWorld(
+        float worldWidth, 
+        float worldHeight, 
+        Texture playerTexture, 
+        Texture enemyTexture, 
+        Texture projectileTexture, 
+        Weapon weapon
+    ){
         
         player = new Player(worldWidth/2f, worldHeight/2f, playerTexture);
         enemies = new Array<>();
         enemySpawner = new EnemySpawner(enemies, player, enemyTexture);
-        weapon = new BasicWeapon(projectileTexture);
+        this.weapon = weapon;
         damageTimer = 0f;
         survivalTime = 0f;
     }
@@ -112,7 +119,7 @@ public class GameWorld {
         return player.isDead();
     }
     
-    public BasicWeapon getWeapon(){
+    public Weapon getWeapon(){
         return weapon;
     }
 

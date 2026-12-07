@@ -5,9 +5,12 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
+import io.github.moistduck.oopgameproject.GdxGame;
 import io.github.moistduck.oopgameproject.assets.GameAssets;
 import io.github.moistduck.oopgameproject.systems.GameWorld;
 import io.github.moistduck.oopgameproject.ui.HUD;
+import io.github.moistduck.oopgameproject.weapons.BasicWeapon;
+import io.github.moistduck.oopgameproject.weapons.Weapon;
 
 /** First screen of the application. Displayed after the application is created. */
 public class GameScreen implements Screen {
@@ -15,6 +18,7 @@ public class GameScreen implements Screen {
     private static final float WORLD_WIDTH = 800f;
     private static final float WORLD_HEIGHT = 600f;
 
+    private final GdxGame game;
     private final GameAssets assets;
 
     private SpriteBatch batch;
@@ -23,8 +27,9 @@ public class GameScreen implements Screen {
     private GameWorld world;
     private HUD hud;
 
-    public GameScreen(GameAssets assets){
+    public GameScreen(GdxGame game, GameAssets assets){
         this.assets = assets;
+        this.game = game;
     }
 
     @Override 
@@ -34,13 +39,17 @@ public class GameScreen implements Screen {
 
         viewport = new FitViewport(WORLD_WIDTH, WORLD_HEIGHT);
 
+        // create weapon through interface
+        Weapon weapon = new BasicWeapon(assets.projectileTexture);
+
         // create the game world
         world = new GameWorld(
             WORLD_WIDTH, 
             WORLD_HEIGHT, 
             assets.playerTexture, 
             assets.enemyTexture,
-            assets.projectileTexture
+            assets.projectileTexture,
+            weapon
         );
 
         // create HUD
@@ -81,9 +90,17 @@ public class GameScreen implements Screen {
         hud.render(
             batch, 
             world.getPlayer(), 
-            world.getSurvivalTime(), 
-            world.isGameOver()
+            world.getSurvivalTime()
         );
+
+        // transition after rendering the final gameplay frame
+        if(world.isGameOver()){
+
+            game.showGameOver(
+                world.getSurvivalTime(),
+                world.getPlayer().getLevel()
+            );
+        }
     }
 
     @Override 
