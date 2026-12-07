@@ -23,13 +23,13 @@ public class GameWorld {
     public GameWorld(
         float worldWidth, 
         float worldHeight, 
-        Texture playerTexture, 
+        Texture playerRightTexture,
         Texture enemyTexture, 
         Texture projectileTexture, 
         Weapon weapon
     ){
         
-        player = new Player(worldWidth/2f, worldHeight/2f, playerTexture);
+        player = new Player(worldWidth/2f, worldHeight/2f, playerRightTexture);
         enemies = new Array<>();
         enemySpawner = new EnemySpawner(enemies, player, enemyTexture);
         this.weapon = weapon;

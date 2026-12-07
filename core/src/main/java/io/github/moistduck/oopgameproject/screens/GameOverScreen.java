@@ -18,7 +18,6 @@ public class GameOverScreen implements Screen{
     private static final float WIDTH = 800f;
     private static final float HEIGHT = 600f;
 
-    private static final float TITLE_SCALE = 3f;
     private static final float FONT_SCALE = 1.3f;
 
     private final GdxGame game;
@@ -80,18 +79,7 @@ public class GameOverScreen implements Screen{
 
         batch.begin();
 
-        batch.draw(assets.backgroundTexture, 0, 0, WIDTH, HEIGHT);
-
-        batch.setColor(0f, 0f, 0f, 0.7f);
-
-        batch.draw(assets.whitePixel, 0, 0, WIDTH, HEIGHT);
-
-        batch.setColor(Color.WHITE);
-
-        // title
-        font.getData().setScale(TITLE_SCALE);
-
-        drawCentered("GAME OVER", 430f);
+        batch.draw(assets.gameOverBackgroundTexture, 0, 0, WIDTH, HEIGHT);
 
         // final stat
         font.getData().setScale(FONT_SCALE);

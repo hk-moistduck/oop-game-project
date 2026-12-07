@@ -46,7 +46,7 @@ public class GameScreen implements Screen {
         world = new GameWorld(
             WORLD_WIDTH, 
             WORLD_HEIGHT, 
-            assets.playerTexture, 
+            assets.playerRightTexture,
             assets.enemyTexture,
             assets.projectileTexture,
             weapon

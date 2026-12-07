@@ -18,7 +18,6 @@ public class MenuScreen implements Screen{
     private static final float WIDTH = 800f;
     private static final float HEIGHT = 600f;
 
-    private static final float TITLE_SCALE = 3f;
     private static final float FONT_SCALE = 1.3f;
     
     private final GdxGame game;
@@ -47,8 +46,7 @@ public class MenuScreen implements Screen{
     public void render(float delta){
         
         // start game
-        if(Gdx.input.isKeyJustPressed(Input.Keys.ENTER) ||
-            Gdx.input.isKeyJustPressed(Input.Keys.SPACE)){
+        if(Gdx.input.isKeyJustPressed(Input.Keys.ENTER)){
 
             game.startGame();
 
@@ -64,19 +62,7 @@ public class MenuScreen implements Screen{
         batch.begin();
 
         // background
-        batch.draw(assets.backgroundTexture, 0, 0, WIDTH, HEIGHT);
-
-        // dark overlay
-        batch.setColor(0f, 0f, 0f, 0.6f);
-
-        batch.draw(assets.whitePixel, 0, 0, WIDTH, HEIGHT);
-
-        batch.setColor(Color.WHITE);
-
-        // title
-        font.getData().setScale(TITLE_SCALE);
-
-        drawCentered("SURVIVE THE NIGHT", 430f);
+        batch.draw(assets.menuBackgroundTexture, 0, 0, WIDTH, HEIGHT);
 
         // instructions
         font.getData().setScale(FONT_SCALE);

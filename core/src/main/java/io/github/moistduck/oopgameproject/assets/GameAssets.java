@@ -6,17 +6,21 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 
 public class GameAssets {
-    public final Texture playerTexture;
+    public final Texture playerRightTexture;
     public final Texture enemyTexture;
     public final Texture projectileTexture;
     public final Texture backgroundTexture;
+    public final Texture menuBackgroundTexture;
+    public final Texture gameOverBackgroundTexture;
     public final Texture whitePixel;
 
     public GameAssets(){
-        playerTexture = new Texture(Gdx.files.internal("sprites/player/player_idle.png"));
-        enemyTexture = new Texture(Gdx.files.internal("sprites/enemies/skeleton_1.png"));
+        playerRightTexture = new Texture(Gdx.files.internal("sprites/player/player_right.png"));
+        enemyTexture = new Texture(Gdx.files.internal("sprites/enemies/skeleton_2.png"));
         projectileTexture = new Texture(Gdx.files.internal("sprites/projectiles/projectile_purple.png"));
-        backgroundTexture = new Texture(Gdx.files.internal("tiles/arena_background.png"));
+        backgroundTexture = new Texture(Gdx.files.internal("tiles/arena_background_2.png"));
+        menuBackgroundTexture = new Texture(Gdx.files.internal("tiles/menu_background.png"));
+        gameOverBackgroundTexture = new Texture(Gdx.files.internal("tiles/game_over_background.png"));
         whitePixel = createWhitePixel();
     }
 
@@ -33,10 +37,12 @@ public class GameAssets {
     }
 
     public void dispose(){
-        playerTexture.dispose();
+        playerRightTexture.dispose();
         enemyTexture.dispose();
         projectileTexture.dispose();
         backgroundTexture.dispose();
+        menuBackgroundTexture.dispose();
+        gameOverBackgroundTexture.dispose();
         whitePixel.dispose();
     }
 }
