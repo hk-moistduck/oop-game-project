@@ -112,15 +112,19 @@ public class GameWorld {
     }
 
     public void render(SpriteBatch batch){
+        //render experience
+        for(Experience xp: experiences){
+            xp.render(batch);
+        }
+        
+        //player render
+        player.render(batch);
+        
         //render enemies
         for(Enemy enemy: enemies){
             enemy.render(batch);
         }
-        for(Experience xp: experiences){
-            xp.render(batch);
-        }
-        //player render
-        player.render(batch);
+        
         //weapon render
         weapon.render(batch);
     }
