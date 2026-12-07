@@ -4,7 +4,9 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Screen;
 
 import io.github.moistduck.oopgameproject.assets.GameAssets;
+import io.github.moistduck.oopgameproject.screens.GameOverScreen;
 import io.github.moistduck.oopgameproject.screens.GameScreen;
+import io.github.moistduck.oopgameproject.screens.MenuScreen;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class GdxGame extends Game {
