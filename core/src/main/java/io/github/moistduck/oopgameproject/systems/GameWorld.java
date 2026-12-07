@@ -9,7 +9,7 @@ import io.github.moistduck.oopgameproject.entities.Enemy;
 import io.github.moistduck.oopgameproject.entities.Experience;
 import io.github.moistduck.oopgameproject.entities.GameEntity;
 import io.github.moistduck.oopgameproject.entities.Player;
-import io.github.moistduck.oopgameproject.weapons.BasicWeapon;
+import io.github.moistduck.oopgameproject.weapons.Weapon;
 
 public class GameWorld {
     private static final float PLAYER_CONTACT_RADIUS = 18f;
@@ -20,18 +20,28 @@ public class GameWorld {
     private final Player player;
     private final EnemySpawner enemySpawner;
     private final Array<Enemy> enemies;
-    private final Array<Experience> experiences;
-    private final BasicWeapon weapon;
-    private final Texture expTexture;
+    private final Weapon weapon;
     private float damageTimer;
     private float survivalTime;
 
-    public GameWorld(float worldWidth, float worldHeight, Texture playerTexture, Texture enemyTexture, Texture projectileTexture, Texture expTexture){
+    public GameWorld(
+        float worldWidth, 
+        float worldHeight, 
+        Texture playerRightTexture,
+        Texture enemyTexture, 
+        Texture projectileTexture, 
+        Texture expTexture,
+        Weapon weapon
+    ){
+    private final Array<Experience> experiences;
+    private final Texture expTexture;
+    private float damageTimer;
+    private float survivalTime;
         
-        player = new Player(worldWidth/2f, worldHeight/2f, playerTexture);
+        player = new Player(worldWidth/2f, worldHeight/2f, playerRightTexture);
         enemies = new Array<>();
         enemySpawner = new EnemySpawner(enemies, player, enemyTexture);
-        weapon = new BasicWeapon(projectileTexture);
+        this.weapon = weapon;
         experiences = new Array<>();
         this.expTexture = expTexture;
         for(Enemy enemy : enemies) experiences.add(new Experience(enemyTexture,enemy));
@@ -145,7 +155,7 @@ public class GameWorld {
         return player.isDead();
     }
     
-    public BasicWeapon getWeapon(){
+    public Weapon getWeapon(){
         return weapon;
     }
 

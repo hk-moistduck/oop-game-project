@@ -23,17 +23,18 @@ public class Player extends GameEntity {
     private int experience;
     private int level;
 
-    private Texture playerTexture;
+    private  final Texture playerRightTexture;
+    private boolean facingRight = true;
 
-    public Player(float x, float y, Texture texture){
+    public Player(float x, float y, Texture playerRightTexture){
         super(x,y);
         this.maxHealth = DEFAULT_HEALTH;
         this.health = maxHealth;
 
         this.experience = 0;
         this.level = 1;
-        
-        this.playerTexture = texture;
+
+        this.playerRightTexture = playerRightTexture;
     }
 
     public void update(float delta){
@@ -52,6 +53,16 @@ public class Player extends GameEntity {
         if(Gdx.input.isKeyPressed(Input.Keys.D) || Gdx.input.isKeyPressed(Input.Keys.RIGHT)){
             velocity.x += 1;
         }
+
+        // remember the last horizontal direction
+        if(velocity.x < 0){
+            facingRight = false;
+        }
+
+        else if(velocity.x > 0){
+            facingRight = true;
+        }
+
         //Normalize to make diagonal speed same as other speed
         
         if(velocity.len() > 0){
@@ -65,11 +76,9 @@ public class Player extends GameEntity {
 
     @Override
     public void render(SpriteBatch batch){
-        if(playerTexture == null){
-            return;
-        }
-        batch.draw(playerTexture, position.x - WIDTH/2, position.y - HEIGHT/2,WIDTH,HEIGHT);
-
+        batch.draw(playerRightTexture, position.x - WIDTH/2, position.y - HEIGHT/2,WIDTH/2,HEIGHT/2,WIDTH,HEIGHT,
+                    1f, 1f, 0f, 0, 0, playerRightTexture.getWidth(), playerRightTexture.getHeight(), !facingRight, false
+        );
     }
 
     // Movement methods
