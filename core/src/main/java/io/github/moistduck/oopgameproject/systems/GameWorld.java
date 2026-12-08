@@ -21,9 +21,10 @@ public class GameWorld {
     private final EnemySpawner enemySpawner;
     private final Array<Enemy> enemies;
     private final Weapon weapon;
+    private final Array<Experience> experiences;
+    private final Texture expTexture;
     private float damageTimer;
     private float survivalTime;
-
     public GameWorld(
         float worldWidth, 
         float worldHeight, 
@@ -33,10 +34,6 @@ public class GameWorld {
         Texture expTexture,
         Weapon weapon
     ){
-    private final Array<Experience> experiences;
-    private final Texture expTexture;
-    private float damageTimer;
-    private float survivalTime;
         
         player = new Player(worldWidth/2f, worldHeight/2f, playerRightTexture);
         enemies = new Array<>();
