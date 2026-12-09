@@ -5,12 +5,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
 public class Experience extends GameEntity{
+    
+    private final static float SPEED = 250f;
+    private final static float SIZE = 20f;
 
     private final Texture expTexture;
     private final Enemy targetEnemy;
     private final Vector2 direction = new Vector2();
     private final Player targetPlayer; 
-    private final float SPEED = 250f;
     private static final float XP_CONTACT_RADIUS = 100f;
     public boolean isExpDead;
     private boolean isXpActivate;
@@ -47,7 +49,7 @@ public class Experience extends GameEntity{
 	@Override
 	public void render(SpriteBatch batch) {
         if(targetEnemy.isDead() && !isExpDead){
-            batch.draw(expTexture, getX(), getY());
+            batch.draw(expTexture, getX(), getY(), SIZE, SIZE);
         }
 	}
 

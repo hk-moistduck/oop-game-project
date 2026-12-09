@@ -22,7 +22,7 @@ public class GameAssets {
         backgroundTexture = new Texture(Gdx.files.internal("tiles/arena_background_2.png"));
         menuBackgroundTexture = new Texture(Gdx.files.internal("tiles/menu_background.png"));
         gameOverBackgroundTexture = new Texture(Gdx.files.internal("tiles/game_over_background.png"));
-        expTexture = new Texture(Gdx.files.internal("assets/sprites/projectiles/projectile_blue.png"));
+        expTexture = new Texture(Gdx.files.internal("sprites/experience/xp_orb.png"));
         whitePixel = createWhitePixel();
     }
 

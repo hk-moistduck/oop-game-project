@@ -9,7 +9,7 @@ public class Enemy extends GameEntity{
     private static final float DEFAULT_HEALTH = 30f;
     private static final float DEFAULT_CONTACT_DAMAGE = 10f;
 
-    private static final float WIDTH = 48f, HEIGHT = 48f;
+    private static final float WIDTH = 60f, HEIGHT = 60f;
 
     //Movement
     private float speed = DEFAULT_SPEED;

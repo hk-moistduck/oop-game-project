@@ -13,9 +13,9 @@ public class BasicWeapon implements Weapon {
     
     // weapon stat
     private float damage = 10f;
-    private float attackInterval = 0.8f;
-    private float projectileSpeed = 300f;
-    private float attackRange = 300f;
+    private float attackInterval = 1.2f;
+    private float projectileSpeed = 200f;
+    private float attackRange = 250f;
 
     private float enemyCollisionRadius = 12f;
 

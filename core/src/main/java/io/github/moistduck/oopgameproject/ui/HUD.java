@@ -35,6 +35,7 @@ public class HUD {
     private static final Color TEXT_COLOR = Color.WHITE;
     private static final Color BAR_BACKGROUND_COLOR = Color.DARK_GRAY;
     private static final Color HEALTH_COLOR = Color.RED;
+    private static final Color XP_COLOR = Color.BLUE;
 
     private final BitmapFont font;
     private final GlyphLayout layout;
@@ -104,6 +105,37 @@ public class HUD {
             healthBarY,
             HEALTH_BAR_WIDTH * healthPercentage,
             HEALTH_BAR_HEIGHT
+        );
+
+        batch.setColor(Color.WHITE);
+
+        // xp progress
+        float xpPercentage = player.getExperience() / (float) player.getXpToNextLevel();
+
+        xpPercentage = Math.max(0f, Math.min(1f, xpPercentage));
+
+        float xpBarY = healthBarY - BAR_GAP - XP_BAR_HEIGHT;
+
+        // xp bar background
+        batch.setColor(BAR_BACKGROUND_COLOR);
+
+        batch.draw(
+            whitePixel, 
+            left,
+            xpBarY,
+            XP_BAR_WIDTH,
+            XP_BAR_HEIGHT
+        );
+
+        // current xp
+        batch.setColor(XP_COLOR);
+
+        batch.draw(
+            whitePixel, 
+            left, 
+            xpBarY,
+            XP_BAR_WIDTH * xpPercentage,
+            XP_BAR_HEIGHT
         );
 
         batch.setColor(Color.WHITE);
