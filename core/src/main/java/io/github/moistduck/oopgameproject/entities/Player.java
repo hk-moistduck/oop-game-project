@@ -150,16 +150,19 @@ public class Player extends GameEntity {
     }
 
     // XP point
-    public void addExperience(int amount){
-        if(amount <= 0) return;
+    public int addExperience(int amount){
+        if(amount <= 0) return 0;
         experience += amount;
+        int levelsToGain = 0;
 
         // level ups
         while(experience >= xpToNextLevel){
             experience -= xpToNextLevel;
             level++;
             xpToNextLevel += XP_INCREASE_PER_LEVEL;
+            levelsToGain++;
         }
+        return levelsToGain;
     }
 
     public int getExperience(){

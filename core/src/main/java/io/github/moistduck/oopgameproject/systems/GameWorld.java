@@ -13,6 +13,7 @@ public class GameWorld {
     private static final float PLAYER_CONTACT_RADIUS = 18f;
     private static final float ENEMY_CONTACT_RADIUS = 16f;
     private static final float DAMAGE_COOLDOWN = 0.6f;
+    private static final int XP_PER_EXPERIENCE = 10;
     
     private final Player player;
     private final EnemySpawner enemySpawner;
@@ -116,7 +117,12 @@ public class GameWorld {
         for(int i = experiences.size - 1; i >= 0; i--){
             if(experiences.get(i).isExpDead){
                 experiences.removeIndex(i);
-                player.addExperience(10);
+                // give xp to player
+                int leveIsGained = player.addExperience(XP_PER_EXPERIENCE);
+                // upgrade weapon for every level gained
+                for(int j = 0; j < leveIsGained; j++){
+                    weapon.upgrade();
+                }
 			}
         }
     }
