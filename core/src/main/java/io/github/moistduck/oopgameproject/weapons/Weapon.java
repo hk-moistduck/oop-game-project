@@ -15,5 +15,7 @@ public interface Weapon {
 
     void render(SpriteBatch batch);
 
+    void upgrade();
+
     void dispose();
 }
