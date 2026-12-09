@@ -8,11 +8,14 @@ import io.github.moistduck.oopgameproject.entities.Enemy;
 import io.github.moistduck.oopgameproject.entities.Player;
 
 public class EnemySpawner {
-    private static final float SPAWN_INTERVAL = 2.4f;
+    private static final float DEFAULT_SPAWN_INTERVAL = 2.4f;
+    private static final float MIN_SPAWN_INTERVAL = 1.3f;
     private static final float SPAWN_RADIUS = 400f;
     private static final int MAX_ENEMIES = 30;
 
     private float spawnTimer;
+    private float spawnInterval = DEFAULT_SPAWN_INTERVAL;
+
     private final Array<Enemy> enemies;
     private final Player player;
     private final Texture enemyTexture;
@@ -28,7 +31,7 @@ public class EnemySpawner {
     public void update(float delta){
         spawnTimer += delta;
 
-        if(spawnTimer >= SPAWN_INTERVAL){
+        if(spawnTimer >= spawnInterval){
             spawnTimer = 0f;
 
             if(enemies.size < MAX_ENEMIES){
@@ -48,6 +51,11 @@ public class EnemySpawner {
         //Make enemy chase player
         enemy.setTarget(player);
         enemies.add(enemy);
+    }
+
+    public void increaseDifficulty(int playerLevel) {
+        float newInterval = DEFAULT_SPAWN_INTERVAL - (playerLevel / 2) * 0.2f;
+        spawnInterval = Math.max(MIN_SPAWN_INTERVAL, newInterval);
     }
 
     public void reset(){

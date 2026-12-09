@@ -11,19 +11,42 @@ import io.github.moistduck.oopgameproject.entities.Projectile;
 
 public class BasicWeapon implements Weapon {
     
-    // weapon stat
-    private float damage = 10f;
-    private float attackInterval = 1.2f;
-    private float projectileSpeed = 200f;
-    private float attackRange = 250f;
+    // default weapon stat
+    private static final float DEFAULT_DAMAGE = 10f;
+    private static final float DAMAGE_INCREASE_PER_LEVEL = 1.5f;
 
-    private float enemyCollisionRadius = 12f;
+    private static final float DEFAULT_ATTACK_INTERVAL = 1.2f;
+    private static final float DEFAULT_PROJECTILE_SPEED = 200f;
+    private static final float DEFAULT_ATTACK_RANGE = 250f;
+
+    private static final float ENEMY_COLLISION_RADIUS = 12f;
+
+    // burst shot settings
+    private static final float BURST_SHOT_INTERVAL = 0.10f;
+    private static final int DOUBLE_SHOT_LEVEL = 5;
+
+    // current weapon stat
+    private float damage = DEFAULT_DAMAGE;
+    private float attackInterval = DEFAULT_ATTACK_INTERVAL;
+    private float projectileSpeed = DEFAULT_PROJECTILE_SPEED;
+    private float attackRange = DEFAULT_ATTACK_RANGE;
+
+    private float enemyCollisionRadius = ENEMY_COLLISION_RADIUS;
 
     // time remaining until next attack
     private float attackTimer = 0f;
 
     // active projectiles
     private final Array<Projectile> projectiles;
+
+    // weapon progression
+    private int weaponLevel = 1;
+    private int projectilePerAttack = 1;
+
+    // burst attack state
+    private int burstShotRemaining = 0;
+    private float burstTimer = 0f;
+    private Enemy burstTarget;
 
     // shared projectile textures
     private final Texture projectileTexture;
@@ -45,15 +68,58 @@ public class BasicWeapon implements Weapon {
         // 2. update existing projectiles
         updateProjectiles(deltaTime, enemies);
 
-        // 3. Find nearest living enemy
-        Enemy target = findNearestEnemy(player, enemies);
+        // check whether a second burst projectile is pending
+        if(burstShotRemaining > 0){
+            burstTimer -= deltaTime;
+            
+            if(burstTimer <= 0f){
+                Enemy target = burstTarget;
+                // if original target has died, find another
+                if(target == null || target.isDead()){
+                    target = findNearestEnemy(player, enemies);
+                }
+                // fire the second projectile
+                if(target != null){
+                    fireProjectile(player, target);
+                }
+                burstShotRemaining--;
+                if(burstShotRemaining > 0){
+                    burstTimer = BURST_SHOT_INTERVAL;
+                }
+                else{
+                    burstTarget = null;
+                }
+            }
+            // finish processing the burst before another normal attack
+            return;
+        }
 
-        // 4. Fire if an enemy is in range
-        // and the weapon cooldown has finished
-        if(target != null && attackTimer <= 0f){
-            fireProjectile(player, target);
+        if(attackTimer <= 0f){
+            Enemy target = findNearestEnemy(player, enemies);
+            if(target != null){
+                // fire the first projectile
+                fireProjectile(player, target);
+                // start normal attack cooldown
+                attackTimer = attackInterval;
+                // prepare remaining burst projectiles
+                burstShotRemaining = projectilePerAttack - 1;
+                if(burstShotRemaining > 0){
+                    burstTarget = target;
+                    burstTimer = BURST_SHOT_INTERVAL;
+                }
+            }
+        }
+    }
 
-            attackTimer = attackInterval;
+    @Override
+    public void upgrade() {
+        weaponLevel++;
+        // increase damage every level
+        damage += DAMAGE_INCREASE_PER_LEVEL;
+
+        // unlock double projectiles at level 5
+        if(weaponLevel >= DOUBLE_SHOT_LEVEL){
+            projectilePerAttack = 2;
         }
     }
 
@@ -184,5 +250,17 @@ public class BasicWeapon implements Weapon {
 
     public int getProjectileCount(){
         return projectiles.size;
+    }
+
+    public float getDamage() {
+        return damage;
+    }
+
+    public int getWeaponLevel() {
+        return weaponLevel;
+    }
+
+    public int getProjectilePerAttack() {
+        return projectilePerAttack;
     }
 }

@@ -85,6 +85,10 @@ public class Enemy extends GameEntity{
         if(damage <= 0 || isDead()) return;
         health = Math.max(0, health - damage);
     }
+    // used by GameWorld to resolve enemy-enemy collisions
+    public void separateBy(float dx, float dy){
+        moveBy(dx, dy);
+    }
     public float getHealth(){
         return health;
     }
