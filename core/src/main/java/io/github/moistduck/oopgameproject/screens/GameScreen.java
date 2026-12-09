@@ -12,7 +12,7 @@ import io.github.moistduck.oopgameproject.ui.HUD;
 import io.github.moistduck.oopgameproject.weapons.BasicWeapon;
 import io.github.moistduck.oopgameproject.weapons.Weapon;
 
-/** First screen of the application. Displayed after the application is created. */
+/* First screen of the application. Displayed after the application is created.*/
 public class GameScreen implements Screen {
     
     private static final float WORLD_WIDTH = 800f;

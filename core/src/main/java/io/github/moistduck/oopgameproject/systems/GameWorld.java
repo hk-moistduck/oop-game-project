@@ -12,7 +12,6 @@ import io.github.moistduck.oopgameproject.weapons.Weapon;
 public class GameWorld {
     private static final float PLAYER_CONTACT_RADIUS = 18f;
     private static final float ENEMY_CONTACT_RADIUS = 16f;
-    private static final float EXPERIENCE_CONTACT_RADIUS = 16f;
     private static final float DAMAGE_COOLDOWN = 0.6f;
     
     private final Player player;
@@ -23,6 +22,10 @@ public class GameWorld {
     private final Texture expTexture;
     private float damageTimer;
     private float survivalTime;
+
+    private static float worldWidth;
+    private static float worldHeight;
+
     public GameWorld(
         float worldWidth, 
         float worldHeight, 
@@ -32,7 +35,9 @@ public class GameWorld {
         Texture expTexture,
         Weapon weapon
     ){
-        
+        GameWorld.worldHeight = worldHeight;
+        GameWorld.worldWidth = worldWidth;
+
         player = new Player(worldWidth/2f, worldHeight/2f, playerRightTexture);
         enemies = new Array<>();
         enemySpawner = new EnemySpawner(enemies, player, enemyTexture);
@@ -148,6 +153,13 @@ public class GameWorld {
 
     public  boolean isGameOver(){
         return player.isDead();
+    }
+
+    public static float getWorldWidth(){
+        return worldWidth;
+    }
+    public static float getWorldHeight(){
+        return worldHeight;
     }
     
     public Weapon getWeapon(){

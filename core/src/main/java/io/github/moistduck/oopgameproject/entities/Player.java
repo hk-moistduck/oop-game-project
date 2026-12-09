@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
+import io.github.moistduck.oopgameproject.systems.GameWorld;
+
 public class Player extends GameEntity {
     
     private static final float DEFAULT_HEALTH = 100f;
@@ -75,9 +77,19 @@ public class Player extends GameEntity {
         }
         
         // Apply movement
+        if( borderCheck(velocity,delta)){
         position.add(velocity.x*speed*delta,velocity.y*speed*delta );
+        }
     }
 
+    boolean borderCheck(Vector2 velocity, float delta){
+        float worldHeight = GameWorld.getWorldHeight();
+        float worldWidth = GameWorld.getWorldWidth();
+        if( getX() + velocity.x*speed*delta > 20 && getX() + velocity.x*speed*delta < worldWidth-20 && 
+            getY() + velocity.y*speed*delta < worldHeight -20 && getY() + velocity.y*speed*delta > 20) return true;
+        else return false;
+        
+    }
 
     @Override
     public void render(SpriteBatch batch){
@@ -91,17 +103,17 @@ public class Player extends GameEntity {
     
     public void move(float dx, float dy){
         float delta = Gdx.graphics.getDeltaTime();
-
         velocity.set(dx,dy);
-
+    
         if(velocity.len()>0){
             velocity.nor();
         }
+        //adding position
         position.add(velocity.x*speed*delta, velocity.y*speed*delta);
 
     }
 
-    public float getSpeed() {
+    public float getSpeed() { 
         return speed;
     }
 
