@@ -18,11 +18,10 @@ public class GameWorld {
     private final EnemySpawner enemySpawner;
     private final Array<Enemy> enemies;
     private final Weapon weapon;
-    private float damageTimer;
-    private float survivalTime;
-    
     private final Array<Experience> experiences;
     private final Texture expTexture;
+    private float damageTimer;
+    private float survivalTime;
 
     private static float worldWidth;
     private static float worldHeight;
