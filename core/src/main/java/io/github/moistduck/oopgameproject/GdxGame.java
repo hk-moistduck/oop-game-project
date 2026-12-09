@@ -17,6 +17,7 @@ public class GdxGame extends Game {
     public void create() {
         
         assets = new GameAssets();
+        assets.backgroundMusic.play();
 
         showMenu();
     }
