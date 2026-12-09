@@ -31,7 +31,7 @@ public class Projectile extends GameEntity {
         this.speed = speed;
         this.damage = damage;
         this.texture = texture;
-        this.size = 12f;
+        this.size = 18f;
         this.maxLifetime = 2f;
         this.lifetime = 0f;
         this.active = true;

@@ -8,7 +8,7 @@ import io.github.moistduck.oopgameproject.entities.Enemy;
 import io.github.moistduck.oopgameproject.entities.Player;
 
 public class EnemySpawner {
-    private static final float SPAWN_INTERVAL = 2f;
+    private static final float SPAWN_INTERVAL = 2.4f;
     private static final float SPAWN_RADIUS = 400f;
     private static final int MAX_ENEMIES = 30;
 

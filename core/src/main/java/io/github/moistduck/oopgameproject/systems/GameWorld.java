@@ -1,13 +1,11 @@
 package io.github.moistduck.oopgameproject.systems;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Array;
 
 import io.github.moistduck.oopgameproject.entities.Enemy;
 import io.github.moistduck.oopgameproject.entities.Experience;
-import io.github.moistduck.oopgameproject.entities.GameEntity;
 import io.github.moistduck.oopgameproject.entities.Player;
 import io.github.moistduck.oopgameproject.weapons.Weapon;
 

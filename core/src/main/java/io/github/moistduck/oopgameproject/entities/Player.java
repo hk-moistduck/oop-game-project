@@ -9,10 +9,13 @@ import com.badlogic.gdx.math.Vector2;
 public class Player extends GameEntity {
     
     private static final float DEFAULT_HEALTH = 100f;
-    private static final float DEFAULT_SPEED = 200f;
+    private static final float DEFAULT_SPEED = 150f;
 
     private static final float WIDTH = 48f;
     private static final float HEIGHT = 48f;
+
+    private static final int FIRST_LEVEL_XP = 20;
+    private static final int XP_INCREASE_PER_LEVEL = 10;
 
     private float health;
     private final float maxHealth; 
@@ -22,6 +25,7 @@ public class Player extends GameEntity {
 
     private int experience;
     private int level;
+    private int xpToNextLevel;
 
     private  final Texture playerRightTexture;
     private boolean facingRight = true;
@@ -33,6 +37,7 @@ public class Player extends GameEntity {
 
         this.experience = 0;
         this.level = 1;
+        xpToNextLevel = FIRST_LEVEL_XP;
 
         this.playerRightTexture = playerRightTexture;
     }
@@ -136,6 +141,13 @@ public class Player extends GameEntity {
     public void addExperience(int amount){
         if(amount <= 0) return;
         experience += amount;
+
+        // level ups
+        while(experience >= xpToNextLevel){
+            experience -= xpToNextLevel;
+            level++;
+            xpToNextLevel += XP_INCREASE_PER_LEVEL;
+        }
     }
 
     public int getExperience(){
@@ -146,4 +158,7 @@ public class Player extends GameEntity {
         return level;
     }
 
+    public int getXpToNextLevel() {
+        return xpToNextLevel;
+    }
 }
