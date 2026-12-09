@@ -24,8 +24,8 @@ public class GameWorld {
     private final Array<Experience> experiences;
     private final Texture expTexture;
 
-    public static float worldWidth;
-    public static float worldHeight;
+    private static float worldWidth;
+    private static float worldHeight;
 
     public GameWorld(
         float worldWidth, 
@@ -36,8 +36,8 @@ public class GameWorld {
         Texture expTexture,
         Weapon weapon
     ){
-        this.worldHeight = worldHeight;
-        this.worldWidth = worldWidth;
+        GameWorld.worldHeight = worldHeight;
+        GameWorld.worldWidth = worldWidth;
 
         player = new Player(worldWidth/2f, worldHeight/2f, playerRightTexture);
         enemies = new Array<>();
@@ -154,6 +154,13 @@ public class GameWorld {
 
     public  boolean isGameOver(){
         return player.isDead();
+    }
+
+    public static float getWorldWidth(){
+        return worldWidth;
+    }
+    public static float getWorldHeight(){
+        return worldHeight;
     }
     
     public Weapon getWeapon(){

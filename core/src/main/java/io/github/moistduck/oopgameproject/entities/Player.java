@@ -78,8 +78,10 @@ public class Player extends GameEntity {
     }
 
     boolean borderCheck(Vector2 velocity, float delta){
-        if( getX() + velocity.x*speed*delta > 20 && getX() + velocity.x*speed*delta < GameWorld.worldWidth-20 && 
-            getY() + velocity.y*speed*delta < GameWorld.worldHeight-20 && getY() + velocity.y*speed*delta > 20) return true;
+        float worldHeight = GameWorld.getWorldHeight();
+        float worldWidth = GameWorld.getWorldWidth();
+        if( getX() + velocity.x*speed*delta > 20 && getX() + velocity.x*speed*delta < worldWidth-20 && 
+            getY() + velocity.y*speed*delta < worldHeight -20 && getY() + velocity.y*speed*delta > 20) return true;
         else return false;
         
     }
