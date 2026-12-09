@@ -3,7 +3,6 @@ package io.github.moistduck.oopgameproject.entities;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Array;
 
 public class Experience extends GameEntity{
 
@@ -12,6 +11,7 @@ public class Experience extends GameEntity{
     private final Vector2 direction = new Vector2();
     private final Player targetPlayer; 
     private final float SPEED = 250f;
+    private static final float XP_CONTACT_RADIUS = 100f;
     public boolean isExpDead;
     private boolean isXpActivate;
 
@@ -39,7 +39,7 @@ public class Experience extends GameEntity{
 
     private void XpActivator(){
         float playerXpRadius = (targetPlayer.getX()-getX())*(targetPlayer.getX()-getX()) + (targetPlayer.getY()-getY())*(targetPlayer.getY()-getY());
-        if(playerXpRadius < 10000){
+        if(playerXpRadius < XP_CONTACT_RADIUS*XP_CONTACT_RADIUS){
             isXpActivate = true;
         }
     }
@@ -58,5 +58,5 @@ public class Experience extends GameEntity{
                 isExpDead = true;
             }
     }
-    
+
 }

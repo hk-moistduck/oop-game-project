@@ -1,20 +1,17 @@
 package io.github.moistduck.oopgameproject.systems;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Array;
 
 import io.github.moistduck.oopgameproject.entities.Enemy;
 import io.github.moistduck.oopgameproject.entities.Experience;
-import io.github.moistduck.oopgameproject.entities.GameEntity;
 import io.github.moistduck.oopgameproject.entities.Player;
 import io.github.moistduck.oopgameproject.weapons.Weapon;
 
 public class GameWorld {
     private static final float PLAYER_CONTACT_RADIUS = 18f;
     private static final float ENEMY_CONTACT_RADIUS = 16f;
-    private static final float EXPERIENCE_CONTACT_RADIUS = 16f;
     private static final float DAMAGE_COOLDOWN = 0.6f;
     
     private final Player player;
@@ -23,6 +20,12 @@ public class GameWorld {
     private final Weapon weapon;
     private float damageTimer;
     private float survivalTime;
+    
+    private final Array<Experience> experiences;
+    private final Texture expTexture;
+
+    public static float worldWidth;
+    public static float worldHeight;
 
     public GameWorld(
         float worldWidth, 
@@ -33,11 +36,9 @@ public class GameWorld {
         Texture expTexture,
         Weapon weapon
     ){
-    private final Array<Experience> experiences;
-    private final Texture expTexture;
-    private float damageTimer;
-    private float survivalTime;
-        
+        this.worldHeight = worldHeight;
+        this.worldWidth = worldWidth;
+
         player = new Player(worldWidth/2f, worldHeight/2f, playerRightTexture);
         enemies = new Array<>();
         enemySpawner = new EnemySpawner(enemies, player, enemyTexture);
